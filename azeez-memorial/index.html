@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In Loving Memory</title>
+<meta name="claude:search" content="A memorial event page with a save-the-date, aso ebi fabric booking and an RSVP form. Guests pick fabric and quantity or confirm attendance, then send their details on WhatsApp. Deep purple and lilac design with an elegant serif name, like a printed funeral programme or aso ebi flyer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, dignified, calm — a family honouring a grandmother.
+   IDEA: a printed funeral programme / aso ebi flyer.
+   PICTURE: the family's own fabric photo, framed like a keepsake.
+   COLOUR+TYPE: aubergine ground, lilac support, soft gold accent; Cormorant Garamond + Jost.
+   LAYOUT: one centred column; hero, fabric, booking, RSVP, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#faf7fc,#160c20);--ink:light-dark(#22142e,#f1eaf6);--soft:light-dark(#5e4b6e,#c4b3d2);--deep:#2b1340;--lilac:#9b77c0;--pale:light-dark(#efe6f6,#24152f);--card:light-dark(#fff,#1d1128);--line:light-dark(#e0d3ea,#3a2a48);--gold:#c9a45c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.wrap{max-width:720px;margin:0 auto}
+.lead{color:var(--soft);margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#f6eefb;text-align:center;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,164,92,.25)}
+.hero::before{top:-210px;left:-160px}.hero::after{bottom:-230px;right:-170px}
+.hero .wrap{position:relative;animation:rise 1.2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.pf{margin:22px auto 0;width:min(260px,62vw);aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 8px rgba(201,164,92,.12)}
+.pf img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.venue{color:#e4d4f0;margin:10px auto 0;max-width:440px;font-size:15px}
+.venue a{color:var(--gold)}
+.std{font-size:15px;letter-spacing:.02em;color:var(--gold);margin:0}
+.ilm{font:italic 500 22px "Cormorant Garamond",serif;color:#d9c6ea;margin:18px 0 6px}
+.name{font:600 clamp(40px,9vw,72px)/1.02 "Cormorant Garamond",Georgia,serif;margin:0;text-wrap:balance}
+.rule{width:90px;height:1px;background:var(--gold);margin:26px auto}
+.date{font-size:clamp(18px,3vw,22px);font-weight:500;margin:0}
+.event{color:#cdb8df;margin:4px 0 0}
+.quote{font:italic 500 20px "Cormorant Garamond",serif;color:#e4d4f0;margin:24px 0 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.b-gold{background:var(--gold);color:#22132e}.b-ghost{background:transparent;color:#f6eefb;border:1px solid rgba(246,238,251,.5)}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <p class="std">Save the date</p>
+    <figure class="pf"><img src="portrait.jpg" alt="Monisola Abike Towobola Azeez smiling, in a white and gold embroidered gown"></figure>
+    <p class="ilm">In loving memory of</p>
+    <h1 class="name">Monisola Abike<br>Towobola Azeez</h1>
+    <div class="rule"></div>
+    <p class="date">Friday, 29th January 2027</p>
+    <p class="event">Celebration of Life</p>
+    <p class="venue">Km 40, Lagos-Ibadan Expressway, Asese Village, Ogun State<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Km+40+Lagos-Ibadan+Expressway+Asese+Ogun+State">Open in Google Maps</a></p>
+    <p class="quote">Forever in our hearts.</p>
+    <div class="cta">
+      <a class="btn b-gold" href="#asoebi">Book Aso Ebi</a>
+      <a class="btn b-ghost" href="#rsvp">RSVP</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.fab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.photo{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(43,19,64,.55);border:6px solid var(--card)}
+.photo img{display:block;width:100%;height:auto}
+.chips{display:grid;gap:12px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+.sw{width:42px;height:42px;border-radius:10px;flex:none}
+.chip b{display:block;font-weight:600}.chip span{color:var(--soft);font-size:14px}
+.price{margin-top:6px;padding:14px 16px;border-radius:14px;background:var(--deep);color:#f6eefb}
+.price b{font:600 26px "Cormorant Garamond",serif;color:var(--gold)}
+@media(max-width:600px){.fab{grid-template-columns:1fr}}
+</style>
+<style>
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.vh{font:600 clamp(24px,4vw,30px)/1.1 "Cormorant Garamond",Georgia,serif;margin:40px 0 6px}
+.vid{display:block;width:min(100%,380px);aspect-ratio:9/16;margin:0 auto;border-radius:18px;background:#000;border:3px solid var(--gold)}
+.gal img{flex:none;height:300px;width:auto;border-radius:14px;scroll-snap-align:center}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Mama, as we remember her</h2>
+    <p class="lead">Smiling, graceful and full of joy.</p>
+    <div class="gal">
+      <img src="g5.jpg" alt="Grandma laughing with arms raised in a flowing white gown">
+      <img src="g1.jpg" alt="Grandma standing in a white and gold gown">
+      <img src="g3.jpg" alt="Grandma smiling with one hand raised">
+      <img src="g2.jpg" alt="Grandma smiling, holding a gold clutch">
+      <img src="g4.jpg" alt="Grandma holding out her gown sleeve">
+    </div>
+    <h3 class="vh">Her 70th birthday, 2026</h3>
+    <p class="lead" style="margin-bottom:16px">Highlights from a beautiful celebration.</p>
+    <video class="vid" src="birthday.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  </div>
+</section>
+
+<section class="band" style="background:var(--pale)">
+  <div class="wrap">
+    <h2>Official Aso Ebi</h2>
+    <p class="lead">Honour Grandma in her colours. Colour of the day: purple.</p>
+    <div class="fab">
+      <figure class="photo"><img src="fabric.jpg" alt="Purple and black floral WBL Wax Ankara print beside a folded lilac aso-oke"></figure>
+      <div class="chips">
+        <div class="chip"><div class="sw" style="background:radial-gradient(circle at 30% 30%,#b48ad8 0 18%,#4a1f74 19% 40%,#170c22 41%)"></div><div><b>Ankara (WBL Wax)</b><span>Purple and black floral print</span></div></div>
+        <div class="chip"><div class="sw" style="background:#9a73c3"></div><div><b>Aso-oke</b><span>Lilac, to match</span></div></div>
+        <div class="price" id="priceBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.opt{color:var(--soft);font-weight:400}
+input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;font-weight:400}
+.radios input{width:auto;min-height:0}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:14px}
+.total b{font:600 28px "Cormorant Garamond",serif;white-space:nowrap}
+.b-main{background:var(--deep);color:#fff;width:100%}
+:root[data-theme=dark] .b-main{background:var(--lilac)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b-main{background:var(--lilac)}}
+.done{display:none;text-align:center;gap:14px}
+.done.on{display:grid}
+.ref{font:600 22px "Cormorant Garamond",serif;color:var(--lilac)}
+.steps{text-align:left;margin:0;padding-left:20px;color:var(--soft)}
+.b-wa{background:#1f8f4e;color:#fff}
+.pay{display:grid;gap:2px;background:var(--pale);border-radius:14px;padding:14px 16px}
+.pay span{color:var(--soft);font-size:14px}.pay b{font:600 26px Jost,sans-serif;letter-spacing:.04em}
+.cp{justify-self:start;min-height:44px;margin-top:8px;padding:0 16px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:#c2335a;font-size:14px;margin:0;min-height:1em}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+<section class="band" id="asoebi">
+  <div class="wrap">
+    <h2>Book your Aso Ebi</h2>
+    <p class="lead">Fill this in, then send it to the family on WhatsApp to confirm.</p>
+    <form class="form" id="bookForm" novalidate>
+      <label>Full name<input id="bName" autocomplete="name" required></label>
+      <div class="row">
+        <label>Phone number<input id="bPhone" type="tel" autocomplete="tel" required></label>
+        <label>Guest of <span class="opt">(who invited you)</span><input id="bGuest" placeholder="e.g. family member, church"></label>
+      </div>
+      <div class="row">
+        <label>Fabric<select id="bFab"><option>Ankara (WBL Wax)</option><option>Aso-oke (lilac)</option><option>Both</option></select></label>
+        <label>Quantity<select id="bQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      </div>
+      <div class="total"><span>Total</span><b id="bTotal">—</b></div>
+      <div class="pay">
+        <span>Pay by transfer to</span>
+        <b>8032009467</b>
+        <span>OPay · Adebayo Azeez</span>
+        <button class="btn cp" type="button" id="cpAcc">Copy account number</button>
+      </div>
+      <p class="err" id="bErr"></p>
+      <button class="btn b-main" type="submit">Continue →</button>
+    </form>
+    <div class="form done" id="bDone">
+      <p style="margin:0">Booking ready</p>
+      <div class="ref" id="bRef"></div>
+      <ol class="steps">
+        <li>Transfer <span id="bAmt"></span> to <b>8032009467</b> (OPay, Adebayo Azeez).</li>
+        <li>Tap the button below to send your booking on WhatsApp.</li>
+        <li>Send a screenshot of your transfer receipt in the same chat.</li>
+      </ol>
+      <a class="btn b-wa" id="bWa" href="#">Send on WhatsApp</a>
+      <button class="btn b-ghost" style="color:var(--ink);border-color:var(--line)" id="bAgain" type="button">Book another</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rsvp" style="background:var(--pale)">
+  <div class="wrap">
+    <h2>RSVP</h2>
+    <p class="lead">Let the family know if you'll be there, and leave a tribute if you'd like.</p>
+    <form class="form" id="rsvpForm" novalidate>
+      <label>Full name<input id="rName" autocomplete="name" required></label>
+      <div class="row">
+        <label>Phone number<input id="rPhone" type="tel" autocomplete="tel" required></label>
+        <label>Email <span class="opt">(optional)</span><input id="rEmail" type="email" autocomplete="email"></label>
+      </div>
+      <div>
+        <p style="margin:0 0 8px;font-weight:500;font-size:15px">Will you attend?</p>
+        <div class="radios">
+          <label><input type="radio" name="att" value="Yes" checked> Yes</label>
+          <label><input type="radio" name="att" value="Maybe"> Maybe</label>
+          <label><input type="radio" name="att" value="No"> Sadly, no</label>
+        </div>
+      </div>
+      <label>Guest of <span class="opt">(who invited you)</span><input id="rGuest"></label>
+      <label>Tribute message <span class="opt">(optional)</span><textarea id="rMsg" placeholder="A memory or a few words for Grandma"></textarea></label>
+      <p class="err" id="rErr"></p>
+      <button class="btn b-main" type="submit">Continue →</button>
+    </form>
+    <div class="form done" id="rDone">
+      <p style="margin:0">Thank you</p>
+      <div class="ref" id="rRef"></div>
+      <p class="lead" style="margin:0">Tap below to send your RSVP to the family on WhatsApp.</p>
+      <a class="btn b-wa" id="rWa" href="#">Send on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--deep);color:#f1e8f7;text-align:center}
+.nums{display:grid;gap:12px;max-width:360px;margin:20px auto 0}
+.nums a{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:14px;text-decoration:none;font-weight:500;white-space:nowrap}
+.nums small{display:block;color:#cbb6dd;font-weight:400}
+.foot{font:italic 500 20px "Cormorant Garamond",serif;color:var(--gold);margin:34px 0 0}
+</style>
+<footer class="band contact">
+  <div class="wrap">
+    <h2>Enquiries</h2>
+    <p style="margin:0;color:#cbb6dd">Call or WhatsApp</p>
+    <div class="nums">
+      <a href="https://wa.me/2347039701782">+234 703 970 1782<small>Tap for WhatsApp</small></a>
+      <a href="https://wa.me/2348032009467">+234 803 200 9467<small>Tap for WhatsApp</small></a>
+    </div>
+    <p class="foot">Sleep well, Mama. Forever in our hearts.</p>
+  </div>
+</footer>
+
+<script>
+{
+// Set PRICE to the price per piece in naira (e.g. 15000) once confirmed; 0 shows "price to be announced".
+const PRICE = 15000;
+const WA = "2347039701782";
+const $ = id => document.getElementById(id);
+const naira = n => "₦" + n.toLocaleString("en-NG");
+const refCode = p => p + "-" + Math.random().toString(36).slice(2,7).toUpperCase();
+const wa = txt => "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
+
+$("priceBox").innerHTML = PRICE
+  ? '<span>Price per piece</span><br><b>' + naira(PRICE) + '</b>'
+  : '<span>Price per piece</span><br><b>To be announced</b>';
+
+const updTotal = () => { $("bTotal").textContent = PRICE ? naira(PRICE * +$("bQty").value) : "Confirmed on WhatsApp"; };
+$("bQty").addEventListener("change", updTotal); updTotal();
+
+const need = (ids, err) => {
+  for (const id of ids) if (!$(id).value.trim()) { $(err).textContent = "Please fill in your name and phone number."; $(id).focus(); return false; }
+  $(err).textContent = ""; return true;
+};
+
+$("bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!need(["bName","bPhone"], "bErr")) return;
+  const ref = refCode("AE");
+  const lines = ["Aso Ebi booking — In memory of Monisola Abike Towobola Azeez", "Ref: " + ref,
+    "Name: " + $("bName").value.trim(), "Phone: " + $("bPhone").value.trim(),
+    "Guest of: " + ($("bGuest").value.trim() || "-"), "Fabric: " + $("bFab").value,
+    "Quantity: " + $("bQty").value];
+  if (PRICE) lines.push("Total: " + naira(PRICE * +$("bQty").value));
+  lines.push("Paid to: OPay 8032009467 (Adebayo Azeez)");
+  $("bAmt").textContent = naira(PRICE * +$("bQty").value);
+  $("bRef").textContent = ref; $("bWa").href = wa(lines.join("\n"));
+  $("bookForm").style.display = "none"; $("bDone").classList.add("on");
+});
+$("cpAcc").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("8032009467"); $("cpAcc").textContent = "Copied ✓"; }
+  catch { $("cpAcc").textContent = "8032009467"; }
+});
+$("bAgain").addEventListener("click", () => {
+  $("bookForm").reset(); updTotal(); $("bDone").classList.remove("on"); $("bookForm").style.display = "";
+});
+
+$("rsvpForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!need(["rName","rPhone"], "rErr")) return;
+  const att = document.querySelector('input[name="att"]:checked').value;
+  const lines = ["RSVP — In memory of Monisola Abike Towobola Azeez (29 Jan 2027)",
+    "Name: " + $("rName").value.trim(), "Phone: " + $("rPhone").value.trim(),
+    "Email: " + ($("rEmail").value.trim() || "-"), "Attending: " + att,
+    "Guest of: " + ($("rGuest").value.trim() || "-")];
+  if ($("rMsg").value.trim()) lines.push("Tribute: " + $("rMsg").value.trim());
+  $("rRef").textContent = att === "No" ? "We'll miss you, " + $("rName").value.trim().split(" ")[0] : "See you there, " + $("rName").value.trim().split(" ")[0];
+  $("rWa").href = wa(lines.join("\n"));
+  $("rsvpForm").style.display = "none"; $("rDone").classList.add("on");
+});
+}
+</script>
+</body>
+</html>
