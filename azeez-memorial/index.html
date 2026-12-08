@@ -29,6 +29,14 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
 <body>
 
 <style>
+.topnav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px);background:rgba(43,19,64,.94);backdrop-filter:blur(8px);color:#f6eefb}
+.topnav b{font:600 18px "Cormorant Garamond",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav div{display:flex;gap:8px;flex:none}
+.topnav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:420px){.topnav b{display:none}.topnav div{width:100%}.topnav .btn{flex:1}}
+</style>
+<nav class="topnav"><b>Mama Azeez · 29 Jan 2027</b><div><a class="btn b-gold" href="book.html">Book Aso Ebi</a><a class="btn b-ghost" href="rsvp.html">RSVP</a></div></nav>
+<style>
 .hero{background:var(--deep);color:#f6eefb;text-align:center;position:relative;overflow:hidden}
 .hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,164,92,.25)}
 .hero::before{top:-210px;left:-160px}.hero::after{bottom:-230px;right:-170px}
@@ -60,12 +68,11 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
     <p class="venue">Km 40, Lagos-Ibadan Expressway, Asese Village, Ogun State<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Km+40+Lagos-Ibadan+Expressway+Asese+Ogun+State">Open in Google Maps</a></p>
     <p class="quote">Forever in our hearts.</p>
     <div class="cta">
-      <a class="btn b-gold" href="#asoebi">Book Aso Ebi</a>
-      <a class="btn b-ghost" href="#rsvp">RSVP</a>
+      <a class="btn b-gold" href="book.html">Book Aso Ebi</a>
+      <a class="btn b-ghost" href="rsvp.html">RSVP</a>
     </div>
   </div>
 </header>
-
 <style>
 .fab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
 .photo{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(43,19,64,.55);border:6px solid var(--card)}
@@ -100,7 +107,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
     <video class="vid" src="birthday.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
   </div>
 </section>
-
+<style>.b-main{background:var(--deep);color:#fff}</style>
 <section class="band" style="background:var(--pale)">
   <div class="wrap">
     <h2>Official Aso Ebi</h2>
@@ -111,136 +118,18 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
         <div class="chip"><div class="sw" style="background:radial-gradient(circle at 30% 30%,#b48ad8 0 18%,#4a1f74 19% 40%,#170c22 41%)"></div><div><b>Ankara (WBL Wax)</b><span>Purple and black floral print</span></div></div>
         <div class="chip"><div class="sw" style="background:#9a73c3"></div><div><b>Aso-oke</b><span>Lilac, to match</span></div></div>
         <div class="price" id="priceBox"></div>
+        <a class="btn b-main" href="book.html" style="width:100%">Book your Aso Ebi →</a>
       </div>
     </div>
   </div>
 </section>
-
-<style>
-.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);display:grid;gap:18px}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
-.opt{color:var(--soft);font-weight:400}
-input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:110px;resize:vertical}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.radios{display:flex;gap:10px;flex-wrap:wrap}
-.radios label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;font-weight:400}
-.radios input{width:auto;min-height:0}
-.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:14px}
-.total b{font:600 28px "Cormorant Garamond",serif;white-space:nowrap}
-.b-main{background:var(--deep);color:#fff;width:100%}
-:root[data-theme=dark] .b-main{background:var(--lilac)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b-main{background:var(--lilac)}}
-.done{display:none;text-align:center;gap:14px}
-.done.on{display:grid}
-.ref{font:600 22px "Cormorant Garamond",serif;color:var(--lilac)}
-.steps{text-align:left;margin:0;padding-left:20px;color:var(--soft)}
-.b-wa{background:#1f8f4e;color:#fff}
-.pay{display:grid;gap:2px;background:var(--pale);border-radius:14px;padding:14px 16px}
-.pay span{color:var(--soft);font-size:14px}.pay b{font:600 26px Jost,sans-serif;letter-spacing:.04em}
-.cp{justify-self:start;min-height:44px;margin-top:8px;padding:0 16px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
-.how{list-style:none;counter-reset:h;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.how li{counter-increment:h;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--soft)}
-.how li::before{content:counter(h);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-weight:600;margin-bottom:6px}
-.how b{color:var(--ink);display:block}
-.done{text-align:left}
-.stp{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding-top:14px;border-top:1px dashed var(--line)}
-.stp .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;font-weight:600}
-.stp>div>b{display:block;font-size:17px;margin-bottom:4px}.stp small{display:block;color:var(--soft);font-size:14px}
-.acct{display:grid;gap:8px;background:var(--pale);border-radius:14px;padding:12px 14px;margin:6px 0 8px}
-.acct div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.acct span{color:var(--soft);font-size:14px;width:120px}.acct strong{font-size:19px;letter-spacing:.02em;white-space:nowrap}
-.refrow{border-top:1px dashed var(--line);padding-top:8px}.refrow strong{color:var(--lilac)}
-.refhint{margin-top:8px;background:light-dark(#fff6e0,#2e2414);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;color:var(--ink)!important}
-.cp{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;font:500 14px Jost,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
-@media(max-width:600px){.how{grid-template-columns:1fr}.how li{display:flex;gap:10px;align-items:center}.how li::before{margin:0;flex:none}.how b{display:inline}.acct span{width:100%}}
-.err{color:#c2335a;font-size:14px;margin:0;min-height:1em}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
-</style>
-<section class="band" id="asoebi">
+<section class="band" style="text-align:center">
   <div class="wrap">
-    <h2>Book your Aso Ebi</h2>
-    <p class="lead">It takes 3 simple steps.</p>
-    <ol class="how">
-      <li><b>Fill in</b> your name and how many pieces</li>
-      <li><b>Pay</b> by bank transfer to OPay</li>
-      <li><b>Send</b> your receipt on WhatsApp</li>
-    </ol>
-    <form class="form" id="bookForm" novalidate>
-      <label>Full name<input id="bName" autocomplete="name" required></label>
-      <div class="row">
-        <label>Phone number<input id="bPhone" type="tel" autocomplete="tel" required></label>
-        <label>Guest of <span class="opt">(who invited you)</span><input id="bGuest" placeholder="e.g. family member, church"></label>
-      </div>
-      <div class="row">
-        <label>Fabric<select id="bFab"><option>Ankara (WBL Wax)</option><option>Aso-oke (lilac)</option><option>Both</option></select></label>
-        <label>Quantity<select id="bQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-      </div>
-      <div class="total"><span>Total</span><b id="bTotal">—</b></div>
-      <p class="err" id="bErr"></p>
-      <button class="btn b-main" type="submit">Next: how to pay →</button>
-    </form>
-    <div class="form done" id="bDone">
-      <p class="ref" style="margin:0">Your booking: <span id="bRef"></span></p>
-      <div class="stp"><span class="n">1</span><div>
-        <b>Transfer exactly this amount</b>
-        <div class="acct">
-          <div><span>Amount</span><strong id="bAmt"></strong><button class="cp" type="button" data-copy="amt">Copy</button></div>
-          <div><span>Bank</span><strong>OPay</strong></div>
-          <div><span>Account number</span><strong>8032009467</strong><button class="cp" type="button" data-copy="acc">Copy</button></div>
-          <div><span>Account name</span><strong>Adebayo Azeez</strong></div>
-          <div class="refrow"><span>Payment reference</span><strong id="bRef2"></strong><button class="cp" type="button" data-copy="ref">Copy</button></div>
-        </div>
-        <small>Use any bank app. Choose <b>OPay</b> as the bank and check the name shows <b>Adebayo Azeez</b> before you send.</small>
-        <small class="refhint">Paste your <b>payment reference</b> into the <b>description / narration / remark</b> box, so it shows on your receipt and the family can match your payment.</small>
-      </div></div>
-      <div class="stp"><span class="n">2</span><div>
-        <b>Take a screenshot of your receipt</b>
-        <small>Your bank app shows it after the transfer goes through.</small>
-      </div></div>
-      <div class="stp"><span class="n">3</span><div>
-        <b>Send your booking and receipt on WhatsApp</b>
-        <small>Tap the button. Your details are already typed in, so just attach the screenshot and send.</small>
-        <a class="btn b-wa" id="bWa" href="#" style="margin-top:10px;width:100%">Open WhatsApp</a>
-      </div></div>
-      <p class="lead" style="margin:0;font-size:14px">Your fabric is confirmed once the family checks your payment.</p>
-      <button class="btn b-ghost" style="color:var(--ink);border-color:var(--line)" id="bAgain" type="button">Book another</button>
-    </div>
+    <h2>Will you be there?</h2>
+    <p class="lead">Let the family know, and leave a few words for Mama.</p>
+    <a class="btn b-main" href="rsvp.html">RSVP now →</a>
   </div>
 </section>
-
-<section class="band" id="rsvp" style="background:var(--pale)">
-  <div class="wrap">
-    <h2>RSVP</h2>
-    <p class="lead">Let the family know if you'll be there, and leave a tribute if you'd like.</p>
-    <form class="form" id="rsvpForm" novalidate>
-      <label>Full name<input id="rName" autocomplete="name" required></label>
-      <div class="row">
-        <label>Phone number<input id="rPhone" type="tel" autocomplete="tel" required></label>
-        <label>Email <span class="opt">(optional)</span><input id="rEmail" type="email" autocomplete="email"></label>
-      </div>
-      <div>
-        <p style="margin:0 0 8px;font-weight:500;font-size:15px">Will you attend?</p>
-        <div class="radios">
-          <label><input type="radio" name="att" value="Yes" checked> Yes</label>
-          <label><input type="radio" name="att" value="Maybe"> Maybe</label>
-          <label><input type="radio" name="att" value="No"> Sadly, no</label>
-        </div>
-      </div>
-      <label>Guest of <span class="opt">(who invited you)</span><input id="rGuest"></label>
-      <label>Tribute message <span class="opt">(optional)</span><textarea id="rMsg" placeholder="A memory or a few words for Grandma"></textarea></label>
-      <p class="err" id="rErr"></p>
-      <button class="btn b-main" type="submit">Continue →</button>
-    </form>
-    <div class="form done" id="rDone">
-      <p style="margin:0">Thank you</p>
-      <div class="ref" id="rRef"></div>
-      <p class="lead" style="margin:0">Tap below to send your RSVP to the family on WhatsApp.</p>
-      <a class="btn b-wa" id="rWa" href="#">Send on WhatsApp</a>
-    </div>
-  </div>
-</section>
-
 <style>
 .contact{background:var(--deep);color:#f1e8f7;text-align:center}
 .nums{display:grid;gap:12px;max-width:360px;margin:20px auto 0}
@@ -259,7 +148,6 @@ textarea{min-height:110px;resize:vertical}
     <p class="foot">Sleep well, Mama. Forever in our hearts.</p>
   </div>
 </footer>
-
 <script>
 {
 // Set PRICE to the price per piece in naira (e.g. 15000) once confirmed; 0 shows "price to be announced".
@@ -270,17 +158,18 @@ const naira = n => "₦" + n.toLocaleString("en-NG");
 const refCode = p => p + "-" + Math.random().toString(36).slice(2,7).toUpperCase();
 const wa = txt => "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
 
-$("priceBox").innerHTML = PRICE
+if ($("priceBox")) $("priceBox").innerHTML = PRICE
   ? '<span>Price per piece</span><br><b>' + naira(PRICE) + '</b>'
   : '<span>Price per piece</span><br><b>To be announced</b>';
-
-const updTotal = () => { $("bTotal").textContent = PRICE ? naira(PRICE * +$("bQty").value) : "Confirmed on WhatsApp"; };
-$("bQty").addEventListener("change", updTotal); updTotal();
 
 const need = (ids, err) => {
   for (const id of ids) if (!$(id).value.trim()) { $(err).textContent = "Please fill in your name and phone number."; $(id).focus(); return false; }
   $(err).textContent = ""; return true;
 };
+
+if ($("bookForm")) {
+const updTotal = () => { $("bTotal").textContent = PRICE ? naira(PRICE * +$("bQty").value) : "Confirmed on WhatsApp"; };
+$("bQty").addEventListener("change", updTotal); updTotal();
 
 $("bookForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -306,6 +195,8 @@ $("bAgain").addEventListener("click", () => {
   $("bookForm").reset(); updTotal(); $("bDone").classList.remove("on"); $("bookForm").style.display = "";
 });
 
+}
+if ($("rsvpForm")) {
 $("rsvpForm").addEventListener("submit", e => {
   e.preventDefault();
   if (!need(["rName","rPhone"], "rErr")) return;
@@ -317,8 +208,9 @@ $("rsvpForm").addEventListener("submit", e => {
   if ($("rMsg").value.trim()) lines.push("Tribute: " + $("rMsg").value.trim());
   $("rRef").textContent = att === "No" ? "We'll miss you, " + $("rName").value.trim().split(" ")[0] : "See you there, " + $("rName").value.trim().split(" ")[0];
   $("rWa").href = wa(lines.join("\n"));
-  $("rsvpForm").style.display = "none"; $("rDone").classList.add("on");
+  $("rsvpForm").style.display = "none"; $("rDone").classList.add("on"); window.scrollTo(0, 0);
 });
+}
 }
 </script>
 </body>
