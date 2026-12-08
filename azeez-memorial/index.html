@@ -139,13 +139,31 @@ textarea{min-height:110px;resize:vertical}
 .pay{display:grid;gap:2px;background:var(--pale);border-radius:14px;padding:14px 16px}
 .pay span{color:var(--soft);font-size:14px}.pay b{font:600 26px Jost,sans-serif;letter-spacing:.04em}
 .cp{justify-self:start;min-height:44px;margin-top:8px;padding:0 16px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.how{list-style:none;counter-reset:h;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.how li{counter-increment:h;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--soft)}
+.how li::before{content:counter(h);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-weight:600;margin-bottom:6px}
+.how b{color:var(--ink);display:block}
+.done{text-align:left}
+.stp{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding-top:14px;border-top:1px dashed var(--line)}
+.stp .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;font-weight:600}
+.stp>div>b{display:block;font-size:17px;margin-bottom:4px}.stp small{display:block;color:var(--soft);font-size:14px}
+.acct{display:grid;gap:8px;background:var(--pale);border-radius:14px;padding:12px 14px;margin:6px 0 8px}
+.acct div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.acct span{color:var(--soft);font-size:14px;width:120px}.acct strong{font-size:19px;letter-spacing:.02em;white-space:nowrap}
+.cp{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;font:500 14px Jost,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+@media(max-width:600px){.how{grid-template-columns:1fr}.how li{display:flex;gap:10px;align-items:center}.how li::before{margin:0;flex:none}.how b{display:inline}.acct span{width:100%}}
 .err{color:#c2335a;font-size:14px;margin:0;min-height:1em}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 </style>
 <section class="band" id="asoebi">
   <div class="wrap">
     <h2>Book your Aso Ebi</h2>
-    <p class="lead">Fill this in, then send it to the family on WhatsApp to confirm.</p>
+    <p class="lead">It takes 3 simple steps.</p>
+    <ol class="how">
+      <li><b>Fill in</b> your name and how many pieces</li>
+      <li><b>Pay</b> by bank transfer to OPay</li>
+      <li><b>Send</b> your receipt on WhatsApp</li>
+    </ol>
     <form class="form" id="bookForm" novalidate>
       <label>Full name<input id="bName" autocomplete="name" required></label>
       <div class="row">
@@ -157,24 +175,31 @@ textarea{min-height:110px;resize:vertical}
         <label>Quantity<select id="bQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
       </div>
       <div class="total"><span>Total</span><b id="bTotal">—</b></div>
-      <div class="pay">
-        <span>Pay by transfer to</span>
-        <b>8032009467</b>
-        <span>OPay · Adebayo Azeez</span>
-        <button class="btn cp" type="button" id="cpAcc">Copy account number</button>
-      </div>
       <p class="err" id="bErr"></p>
-      <button class="btn b-main" type="submit">Continue →</button>
+      <button class="btn b-main" type="submit">Next: how to pay →</button>
     </form>
     <div class="form done" id="bDone">
-      <p style="margin:0">Booking ready</p>
-      <div class="ref" id="bRef"></div>
-      <ol class="steps">
-        <li>Transfer <span id="bAmt"></span> to <b>8032009467</b> (OPay, Adebayo Azeez).</li>
-        <li>Tap the button below to send your booking on WhatsApp.</li>
-        <li>Send a screenshot of your transfer receipt in the same chat.</li>
-      </ol>
-      <a class="btn b-wa" id="bWa" href="#">Send on WhatsApp</a>
+      <p class="ref" style="margin:0">Your booking: <span id="bRef"></span></p>
+      <div class="stp"><span class="n">1</span><div>
+        <b>Transfer exactly this amount</b>
+        <div class="acct">
+          <div><span>Amount</span><strong id="bAmt"></strong><button class="cp" type="button" data-copy="amt">Copy</button></div>
+          <div><span>Bank</span><strong>OPay</strong></div>
+          <div><span>Account number</span><strong>8032009467</strong><button class="cp" type="button" data-copy="acc">Copy</button></div>
+          <div><span>Account name</span><strong>Adebayo Azeez</strong></div>
+        </div>
+        <small>Use any bank app. Choose <b>OPay</b> as the bank and check the name shows <b>Adebayo Azeez</b> before you send.</small>
+      </div></div>
+      <div class="stp"><span class="n">2</span><div>
+        <b>Take a screenshot of your receipt</b>
+        <small>Your bank app shows it after the transfer goes through.</small>
+      </div></div>
+      <div class="stp"><span class="n">3</span><div>
+        <b>Send your booking and receipt on WhatsApp</b>
+        <small>Tap the button. Your details are already typed in, so just attach the screenshot and send.</small>
+        <a class="btn b-wa" id="bWa" href="#" style="margin-top:10px;width:100%">Open WhatsApp</a>
+      </div></div>
+      <p class="lead" style="margin:0;font-size:14px">Your fabric is confirmed once the family checks your payment.</p>
       <button class="btn b-ghost" style="color:var(--ink);border-color:var(--line)" id="bAgain" type="button">Book another</button>
     </div>
   </div>
@@ -262,15 +287,17 @@ $("bookForm").addEventListener("submit", e => {
     "Guest of: " + ($("bGuest").value.trim() || "-"), "Fabric: " + $("bFab").value,
     "Quantity: " + $("bQty").value];
   if (PRICE) lines.push("Total: " + naira(PRICE * +$("bQty").value));
-  lines.push("Paid to: OPay 8032009467 (Adebayo Azeez)");
+  lines.push("Paid to: OPay 8032009467 (Adebayo Azeez)", "Receipt screenshot attached");
   $("bAmt").textContent = naira(PRICE * +$("bQty").value);
   $("bRef").textContent = ref; $("bWa").href = wa(lines.join("\n"));
-  $("bookForm").style.display = "none"; $("bDone").classList.add("on");
+  $("bookForm").style.display = "none"; $("bDone").classList.add("on"); $("bDone").scrollIntoView({behavior:"smooth",block:"start"});
 });
-$("cpAcc").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText("8032009467"); $("cpAcc").textContent = "Copied ✓"; }
-  catch { $("cpAcc").textContent = "8032009467"; }
-});
+document.querySelectorAll(".cp[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
+  const v = btn.dataset.copy === "acc" ? "8032009467" : String(PRICE * +$("bQty").value);
+  try { await navigator.clipboard.writeText(v); btn.textContent = "Copied ✓"; }
+  catch { btn.textContent = v; }
+  setTimeout(() => { btn.textContent = "Copy"; }, 2500);
+}));
 $("bAgain").addEventListener("click", () => {
   $("bookForm").reset(); updTotal(); $("bDone").classList.remove("on"); $("bookForm").style.display = "";
 });
