@@ -150,6 +150,8 @@ textarea{min-height:110px;resize:vertical}
 .acct{display:grid;gap:8px;background:var(--pale);border-radius:14px;padding:12px 14px;margin:6px 0 8px}
 .acct div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .acct span{color:var(--soft);font-size:14px;width:120px}.acct strong{font-size:19px;letter-spacing:.02em;white-space:nowrap}
+.refrow{border-top:1px dashed var(--line);padding-top:8px}.refrow strong{color:var(--lilac)}
+.refhint{margin-top:8px;background:light-dark(#fff6e0,#2e2414);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;color:var(--ink)!important}
 .cp{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;font:500 14px Jost,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
 @media(max-width:600px){.how{grid-template-columns:1fr}.how li{display:flex;gap:10px;align-items:center}.how li::before{margin:0;flex:none}.how b{display:inline}.acct span{width:100%}}
 .err{color:#c2335a;font-size:14px;margin:0;min-height:1em}
@@ -187,8 +189,10 @@ textarea{min-height:110px;resize:vertical}
           <div><span>Bank</span><strong>OPay</strong></div>
           <div><span>Account number</span><strong>8032009467</strong><button class="cp" type="button" data-copy="acc">Copy</button></div>
           <div><span>Account name</span><strong>Adebayo Azeez</strong></div>
+          <div class="refrow"><span>Payment reference</span><strong id="bRef2"></strong><button class="cp" type="button" data-copy="ref">Copy</button></div>
         </div>
         <small>Use any bank app. Choose <b>OPay</b> as the bank and check the name shows <b>Adebayo Azeez</b> before you send.</small>
+        <small class="refhint">Paste your <b>payment reference</b> into the <b>description / narration / remark</b> box, so it shows on your receipt and the family can match your payment.</small>
       </div></div>
       <div class="stp"><span class="n">2</span><div>
         <b>Take a screenshot of your receipt</b>
@@ -287,13 +291,13 @@ $("bookForm").addEventListener("submit", e => {
     "Guest of: " + ($("bGuest").value.trim() || "-"), "Fabric: " + $("bFab").value,
     "Quantity: " + $("bQty").value];
   if (PRICE) lines.push("Total: " + naira(PRICE * +$("bQty").value));
-  lines.push("Paid to: OPay 8032009467 (Adebayo Azeez)", "Receipt screenshot attached");
+  lines.push("Paid to: OPay 8032009467 (Adebayo Azeez)", "Receipt screenshot attached (reference " + ref + " in narration)");
   $("bAmt").textContent = naira(PRICE * +$("bQty").value);
-  $("bRef").textContent = ref; $("bWa").href = wa(lines.join("\n"));
+  $("bRef").textContent = ref; $("bRef2").textContent = ref; $("bWa").href = wa(lines.join("\n"));
   $("bookForm").style.display = "none"; $("bDone").classList.add("on"); requestAnimationFrame(() => setTimeout(() => { const y = $("bDone").getBoundingClientRect().top + window.scrollY - 12; window.scrollTo(0, y); document.documentElement.scrollTop = y; document.body.scrollTop = y; }, 30));
 });
 document.querySelectorAll(".cp[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
-  const v = btn.dataset.copy === "acc" ? "8032009467" : String(PRICE * +$("bQty").value);
+  const k = btn.dataset.copy, v = k === "acc" ? "8032009467" : k === "ref" ? $("bRef").textContent : String(PRICE * +$("bQty").value);
   try { await navigator.clipboard.writeText(v); btn.textContent = "Copied ✓"; }
   catch { btn.textContent = v; }
   setTimeout(() => { btn.textContent = "Copy"; }, 2500);
