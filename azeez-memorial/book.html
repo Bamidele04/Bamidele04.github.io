@@ -91,6 +91,12 @@ textarea{min-height:110px;resize:vertical}
 .refhint{margin-top:8px;background:light-dark(#fff6e0,#2e2414);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;color:var(--ink)!important}
 .cp{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;font:500 14px Jost,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
 @media(max-width:600px){.how{grid-template-columns:1fr}.how li{display:flex;gap:10px;align-items:center}.how li::before{margin:0;flex:none}.how b{display:inline}.acct span{width:100%}}
+.paybox{display:grid;justify-items:center;gap:2px;text-align:center;background:var(--deep);color:#fff;border-radius:18px;padding:22px 16px}
+.paybox .pl{color:#cbb6dd;font-size:14px}
+.paybox .big{font:600 44px/1.1 "Cormorant Garamond",serif;color:var(--gold);margin:2px 0 8px;white-space:nowrap}
+.paybox .accno{font:600 32px/1.2 Jost,sans-serif;letter-spacing:.06em;margin-top:6px;white-space:nowrap}
+.paybox .accname{color:#e4d4f0;font-size:16px;margin-bottom:12px}
+.cpbig{background:var(--gold);color:#22132e;min-height:48px}
 .err{color:#c2335a;font-size:14px;margin:0;min-height:1em}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 </style>
@@ -98,12 +104,7 @@ textarea{min-height:110px;resize:vertical}
 <section class="band" id="asoebi">
   <div class="wrap" style="margin-bottom:20px"><img src="fabric.jpg" alt="The Aso Ebi: purple Ankara print and lilac aso-oke" style="width:100%;max-height:260px;object-fit:cover;border-radius:16px;display:block"><p class="lead" style="margin:10px 0 0">₦15,000 per piece · Ankara (WBL Wax) or lilac Aso-oke</p></div>
   <div class="wrap">
-        <p class="lead">It takes 3 simple steps.</p>
-    <ol class="how">
-      <li><b>Fill in</b> your name and how many pieces</li>
-      <li><b>Pay</b> by bank transfer to OPay</li>
-      <li><b>Send</b> your receipt on WhatsApp</li>
-    </ol>
+        <p class="lead">Fill in your details, then pay by transfer. That's it.</p>
     <form class="form" id="bookForm" novalidate>
       <label>Full name<input id="bName" autocomplete="name" required></label>
       <div class="row">
@@ -120,29 +121,18 @@ textarea{min-height:110px;resize:vertical}
     </form>
     <!-- Shown after the form is sent: how to pay + WhatsApp button -->
     <div class="form done" id="bDone">
-      <p class="ref" style="margin:0">Your booking: <span id="bRef"></span></p>
-      <div class="stp"><span class="n">1</span><div>
-        <b>Transfer exactly this amount</b>
-        <div class="acct">
-          <div><span>Amount</span><strong id="bAmt"></strong><button class="cp" type="button" data-copy="amt">Copy</button></div>
-          <div><span>Bank</span><strong>OPay</strong></div>
-          <div><span>Account number</span><strong>8032009467</strong><button class="cp" type="button" data-copy="acc">Copy</button></div>
-          <div><span>Account name</span><strong>Adebayo Azeez</strong></div>
-          <div class="refrow"><span>Payment reference</span><strong id="bRef2"></strong><button class="cp" type="button" data-copy="ref">Copy</button></div>
-        </div>
-        <small>Use any bank app. Choose <b>OPay</b> as the bank and check the name shows <b>Adebayo Azeez</b> before you send.</small>
-        <small class="refhint">Paste your <b>payment reference</b> into the <b>description / narration / remark</b> box, so it shows on your receipt and the family can match your payment.</small>
-      </div></div>
-      <div class="stp"><span class="n">2</span><div>
-        <b>Take a screenshot of your receipt</b>
-        <small>Your bank app shows it after the transfer goes through.</small>
-      </div></div>
-      <div class="stp"><span class="n">3</span><div>
-        <b>Send your booking and receipt on WhatsApp</b>
-        <small>Tap the button. Your details are already typed in, so just attach the screenshot and send.</small>
-        <a class="btn b-wa" id="bWa" href="#" style="margin-top:10px;width:100%">Open WhatsApp</a>
-      </div></div>
-      <p class="lead" style="margin:0;font-size:14px">Your fabric is confirmed once the family checks your payment.</p>
+      <p class="ref" style="margin:0;text-align:center">Almost done<span id="bFirst"></span>!</p>
+      <div class="paybox">
+        <span class="pl">Send exactly</span>
+        <strong class="big" id="bAmt"></strong>
+        <span class="pl">to this account</span>
+        <div class="accno">8032009467</div>
+        <div class="accname">OPay · Adebayo Azeez</div>
+        <button class="btn cpbig" type="button" data-copy="acc">Copy account number</button>
+      </div>
+      <p class="lead" style="margin:0;text-align:center">When you've paid, tap the green button and send us a screenshot of your receipt.</p>
+      <a class="btn b-wa" id="bWa" href="#" style="width:100%;min-height:56px;font-size:17px;text-align:center">I&#39;ve paid · Send receipt</a>
+      <p class="opt" style="margin:0;text-align:center;font-size:14px">Your booking code is <b id="bRef"></b>. It's already in your WhatsApp message.</p>
       <button class="btn b-ghost" style="color:var(--ink);border-color:var(--line)" id="bAgain" type="button">Book another</button>
     </div>
   </div>
@@ -205,18 +195,19 @@ $("bookForm").addEventListener("submit", e => {
     "Guest of: " + ($("bGuest").value.trim() || "-"), "Fabric: " + $("bFab").value,
     "Quantity: " + $("bQty").value];
   if (PRICE) lines.push("Total: " + naira(PRICE * +$("bQty").value));
-  lines.push("Paid to: OPay 8032009467 (Adebayo Azeez)", "Receipt screenshot attached (reference " + ref + " in narration)");
+  lines.push("Paid to: OPay 8032009467 (Adebayo Azeez)", "I have paid. Receipt screenshot attached.");
+  $("bFirst").textContent = ", " + $("bName").value.trim().split(" ")[0];
   $("bAmt").textContent = naira(PRICE * +$("bQty").value);
-  $("bRef").textContent = ref; $("bRef2").textContent = ref; $("bWa").href = wa(lines.join("\n"));
+  $("bRef").textContent = ref; $("bWa").href = wa(lines.join("\n"));
   $("bookForm").style.display = "none"; $("bDone").classList.add("on"); requestAnimationFrame(() => setTimeout(() => { const y = $("bDone").getBoundingClientRect().top + window.scrollY - 12; window.scrollTo(0, y); document.documentElement.scrollTop = y; document.body.scrollTop = y; }, 30));
 });
-// "Copy" buttons for amount, account number and payment reference
-document.querySelectorAll(".cp[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
+// "Copy account number" button
+document.querySelectorAll("[data-copy]").forEach(btn => { const label = btn.textContent; btn.addEventListener("click", async () => {
   const k = btn.dataset.copy, v = k === "acc" ? "8032009467" : k === "ref" ? $("bRef").textContent : String(PRICE * +$("bQty").value);
   try { await navigator.clipboard.writeText(v); btn.textContent = "Copied ✓"; }
   catch { btn.textContent = v; }
-  setTimeout(() => { btn.textContent = "Copy"; }, 2500);
-}));
+  setTimeout(() => { btn.textContent = label; }, 2500);
+}); });
 // "Book another": clear the form and start again
 $("bAgain").addEventListener("click", () => {
   $("bookForm").reset(); updTotal(); $("bDone").classList.remove("on"); $("bookForm").style.display = "";
