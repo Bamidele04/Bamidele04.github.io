@@ -143,7 +143,7 @@ textarea{min-height:110px;resize:vertical}
         <li>A funny or special moment you'll never forget</li>
         <li>Something she always said or did</li>
       </ul>
-      <p class="count" id="tCount">0 words · aim for 50–300</p>
+      <p class="count" id="tCount">0 words · any length is fine</p>
       <label class="chk"><input type="checkbox" id="tOk" checked> I'm happy for my tribute and photo to appear in Mama's e-leaflet.</label>
       <div class="bar" id="tBar"><i></i></div>
       <p class="err" id="tErr"></p>
@@ -190,7 +190,7 @@ let photoB64 = "", photoURL = "";
 
 // Live word counter under the tribute box
 const words = () => $("tText").value.trim().split(/\s+/).filter(Boolean).length;
-$("tText").addEventListener("input", () => { const n = words(); $("tCount").textContent = n + (n === 1 ? " word" : " words") + " · aim for 50–300"; });
+$("tText").addEventListener("input", () => { const n = words(); $("tCount").textContent = n + (n === 1 ? " word" : " words") + " · any length is fine"; });
 
 // Shrinks a photo to max 1200px JPEG so it uploads fast on mobile data
 async function shrink(file) {
