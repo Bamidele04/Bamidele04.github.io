@@ -94,7 +94,7 @@ textarea{min-height:110px;resize:vertical}
 <!-- ============ RSVP FORM + THANK-YOU SCREEN ============ -->
 <section class="band" id="rsvp">
   <div class="wrap">
-        <p class="lead">Let the family know if you'll be there, and leave a tribute if you'd like.</p>
+        <p class="lead">Let the family know if you'll be there.</p>
     <form class="form" id="rsvpForm" novalidate>
       <label>Full name<input id="rName" autocomplete="name" required></label>
       <div class="row">
@@ -110,7 +110,6 @@ textarea{min-height:110px;resize:vertical}
         </div>
       </div>
       <label>Guest of <span class="opt">(who invited you)</span><input id="rGuest"></label>
-      <label>Tribute message <span class="opt">(optional)</span><textarea id="rMsg" placeholder="A memory or a few words for Grandma"></textarea></label>
       <p class="err" id="rErr"></p>
       <button class="btn b-main" type="submit">Continue →</button>
     </form>
@@ -212,7 +211,6 @@ $("rsvpForm").addEventListener("submit", e => {
     "Name: " + $("rName").value.trim(), "Phone: " + $("rPhone").value.trim(),
     "Email: " + ($("rEmail").value.trim() || "-"), "Attending: " + att,
     "Guest of: " + ($("rGuest").value.trim() || "-")];
-  if ($("rMsg").value.trim()) lines.push("Tribute: " + $("rMsg").value.trim());
   $("rRef").textContent = att === "No" ? "We'll miss you, " + $("rName").value.trim().split(" ")[0] : "See you there, " + $("rName").value.trim().split(" ")[0];
   $("rWa").href = wa(lines.join("\n"));
   $("rsvpForm").style.display = "none"; $("rDone").classList.add("on"); window.scrollTo(0, 0);
