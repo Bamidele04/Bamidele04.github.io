@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!--
+  ==========================================================================
+  receipt.html — ASO EBI RECEIPT MAKER (family only, not linked from the site)
+  Flow: paste a guest's WhatsApp booking message -> boxes fill in ->
+  tap "Save or share" -> receipt image (with Mama's photo) to send back.
+  Only use after checking the payment has arrived in OPay.
+  ==========================================================================
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -45,6 +53,7 @@ textarea{min-height:110px}
   <h1>Aso Ebi receipt maker</h1>
   <p class="sub">For the family only. Use this after you've checked a payment has arrived in OPay.</p>
 
+  <!-- ============ INPUT BOXES ============ -->
   <div class="card">
     <label>Paste the guest's WhatsApp booking message <span style="font-weight:400;color:var(--soft)">(fills the boxes for you)</span>
       <textarea id="paste" placeholder="Aso Ebi booking — In memory of…&#10;Ref: AE-XXXXX&#10;Name: …"></textarea></label>
@@ -64,6 +73,7 @@ textarea{min-height:110px}
     <label>Note for the guest <span style="font-weight:400;color:var(--soft)">(optional, e.g. collection details)</span><input id="note"></label>
   </div>
 
+  <!-- ============ THE RECEIPT (this box becomes the image) ============ -->
   <div id="rc">
     <div class="top">
       <p class="t1">In loving memory of</p>
@@ -106,6 +116,7 @@ const today = () => { const d = new Date(); return d.getFullYear() + "-" + Strin
 const nice = s => { if (!s) return ""; const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}); };
 let amtTouched = false;
 
+// Copies what is typed into the boxes onto the receipt
 function render() {
   $("oRef").textContent = $("ref").value.trim() || "—";
   $("oName").textContent = $("name").value.trim() || "—";
@@ -118,6 +129,7 @@ function render() {
 }
 function autoAmt() { if (!amtTouched) $("amt").value = PRICE * +$("qty").value; }
 
+// Reads the pasted WhatsApp message and fills the boxes
 $("paste").addEventListener("input", () => {
   const t = $("paste").value, get = k => (t.match(new RegExp("^" + k + ":\\s*(.+)$", "mi")) || [])[1]?.trim();
   if (get("Ref")) $("ref").value = get("Ref");
@@ -131,6 +143,7 @@ $("amt").addEventListener("input", () => { amtTouched = true; render(); });
 $("qty").addEventListener("change", () => { autoAmt(); render(); });
 ["name","phone","fab","ref","date","note"].forEach(id => $(id).addEventListener("input", render));
 
+// Turns the receipt into a PNG and opens the share sheet (or downloads it)
 $("share").addEventListener("click", async () => {
   $("msg").textContent = "Making image…";
   try {

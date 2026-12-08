@@ -1,4 +1,22 @@
 <!DOCTYPE html>
+<!--
+  ==========================================================================
+  index.html — MAIN MEMORIAL PAGE
+  In loving memory of Monisola Abike Towobola Azeez · Friday 29 January 2027
+  --------------------------------------------------------------------------
+  Sections, top to bottom:
+    1. Top bar ........ sticky "Book Aso Ebi" + "RSVP" buttons
+    2. Hero ........... portrait, name, date, venue + map link
+    3. Gallery ........ swipeable photos + 70th birthday video
+    4. Aso Ebi info ... fabric photo, colours, price, link to book.html
+    5. RSVP invite .... link to rsvp.html
+    6. Tribute invite . link to tribute.html
+    7. Footer ......... enquiry phone numbers (WhatsApp links)
+  Other pages: book.html (Aso Ebi booking + payment), rsvp.html,
+               tribute.html (tributes for the e-leaflet), receipt.html (family only)
+  Files used: portrait.jpg, g1–g5.jpg, fabric.jpg, birthday.mp4, poster.jpg
+  ==========================================================================
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,6 +25,7 @@
 <meta name="claude:search" content="A memorial event page with a save-the-date, aso ebi fabric booking and an RSVP form. Guests pick fabric and quantity or confirm attendance, then send their details on WhatsApp. Deep purple and lilac design with an elegant serif name, like a printed funeral programme or aso ebi flyer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Shared design: colours, fonts, buttons (same on every page) -->
 <style>
 /* VOICE: tender, dignified, calm — a family honouring a grandmother.
    IDEA: a printed funeral programme / aso ebi flyer.
@@ -28,6 +47,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
 </head>
 <body>
 
+<!-- ============ 1. TOP BAR (sticky) ============ -->
 <style>
 .topnav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px);background:rgba(43,19,64,.94);backdrop-filter:blur(8px);color:#f6eefb}
 .topnav b{font:600 18px "Cormorant Garamond",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -36,6 +56,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
 @media(max-width:420px){.topnav b{display:none}.topnav div{width:100%}.topnav .btn{flex:1}}
 </style>
 <nav class="topnav"><b>Mama Azeez · 29 Jan 2027</b><div><a class="btn b-gold" href="book.html">Book Aso Ebi</a><a class="btn b-gold" href="rsvp.html">RSVP</a></div></nav>
+<!-- ============ 2. HERO: portrait, name, date, venue ============ -->
 <style>
 .hero{background:var(--deep);color:#f6eefb;text-align:center;position:relative;overflow:hidden}
 .hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,164,92,.25)}
@@ -92,6 +113,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
 .vid{display:block;width:min(100%,380px);aspect-ratio:9/16;margin:0 auto;border-radius:18px;background:#000;border:3px solid var(--gold)}
 .gal img{flex:none;height:300px;width:auto;border-radius:14px;scroll-snap-align:center}
 </style>
+<!-- ============ 3. GALLERY: photos + 70th birthday video ============ -->
 <section class="band">
   <div class="wrap">
     <h2>Mama, as we remember her</h2>
@@ -109,6 +131,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
   </div>
 </section>
 <style>.b-main{background:var(--deep);color:#fff}</style>
+<!-- ============ 4. ASO EBI INFO: fabric, colours, price ============ -->
 <section class="band" style="background:var(--pale)">
   <div class="wrap">
     <h2>Official Aso Ebi</h2>
@@ -124,6 +147,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
     </div>
   </div>
 </section>
+<!-- ============ 5. RSVP INVITE ============ -->
 <section class="band" style="text-align:center">
   <div class="wrap">
     <h2>Will you be there?</h2>
@@ -131,6 +155,16 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
     <a class="btn b-main" href="rsvp.html">RSVP now →</a>
   </div>
 </section>
+
+<!-- ============ TRIBUTE INVITE: links to tribute.html (collected into the e-leaflet) ============ -->
+<section class="band" style="text-align:center;background:var(--pale)">
+  <div class="wrap">
+    <h2>Share a memory of Mama</h2>
+    <p class="lead">How was Mama to you? Write a few words and add your photo. Every tribute will go into her e-leaflet.</p>
+    <a class="btn b-main" href="tribute.html">Write a tribute →</a>
+  </div>
+</section>
+<!-- ============ FOOTER: enquiry numbers ============ -->
 <style>
 .contact{background:var(--deep);color:#f1e8f7;text-align:center}
 .nums{display:grid;gap:12px;max-width:360px;margin:20px auto 0}
@@ -149,29 +183,36 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
     <p class="foot">Sleep well, Mama. Forever in our hearts.</p>
   </div>
 </footer>
+<!-- ============ SCRIPT: all page behaviour ============ -->
 <script>
 {
-// Set PRICE to the price per piece in naira (e.g. 15000) once confirmed; 0 shows "price to be announced".
-const PRICE = 15000;
-const WA = "2347039701782";
+// ---- Settings ----
+const PRICE = 15000;           // Aso Ebi price per piece, in naira
+const WA = "2347039701782";    // WhatsApp number that receives bookings and RSVPs
+// ---- Small helpers ----
 const $ = id => document.getElementById(id);
 const naira = n => "₦" + n.toLocaleString("en-NG");
 const refCode = p => p + "-" + Math.random().toString(36).slice(2,7).toUpperCase();
 const wa = txt => "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
 
+// Main page: show the price in the Aso Ebi box
 if ($("priceBox")) $("priceBox").innerHTML = PRICE
   ? '<span>Price per piece</span><br><b>' + naira(PRICE) + '</b>'
   : '<span>Price per piece</span><br><b>To be announced</b>';
 
+// Checks the required boxes are filled; shows an error message if not
 const need = (ids, err) => {
   for (const id of ids) if (!$(id).value.trim()) { $(err).textContent = "Please fill in your name and phone number."; $(id).focus(); return false; }
   $(err).textContent = ""; return true;
 };
 
+// ---- Aso Ebi booking (book.html only) ----
 if ($("bookForm")) {
+// Keep the total up to date as the quantity changes
 const updTotal = () => { $("bTotal").textContent = PRICE ? naira(PRICE * +$("bQty").value) : "Confirmed on WhatsApp"; };
 $("bQty").addEventListener("change", updTotal); updTotal();
 
+// On "Next": build the booking, show the payment steps, prepare the WhatsApp message
 $("bookForm").addEventListener("submit", e => {
   e.preventDefault();
   if (!need(["bName","bPhone"], "bErr")) return;
@@ -186,17 +227,20 @@ $("bookForm").addEventListener("submit", e => {
   $("bRef").textContent = ref; $("bRef2").textContent = ref; $("bWa").href = wa(lines.join("\n"));
   $("bookForm").style.display = "none"; $("bDone").classList.add("on"); requestAnimationFrame(() => setTimeout(() => { const y = $("bDone").getBoundingClientRect().top + window.scrollY - 12; window.scrollTo(0, y); document.documentElement.scrollTop = y; document.body.scrollTop = y; }, 30));
 });
+// "Copy" buttons for amount, account number and payment reference
 document.querySelectorAll(".cp[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
   const k = btn.dataset.copy, v = k === "acc" ? "8032009467" : k === "ref" ? $("bRef").textContent : String(PRICE * +$("bQty").value);
   try { await navigator.clipboard.writeText(v); btn.textContent = "Copied ✓"; }
   catch { btn.textContent = v; }
   setTimeout(() => { btn.textContent = "Copy"; }, 2500);
 }));
+// "Book another": clear the form and start again
 $("bAgain").addEventListener("click", () => {
   $("bookForm").reset(); updTotal(); $("bDone").classList.remove("on"); $("bookForm").style.display = "";
 });
 
 }
+// ---- RSVP (rsvp.html only) ----
 if ($("rsvpForm")) {
 $("rsvpForm").addEventListener("submit", e => {
   e.preventDefault();

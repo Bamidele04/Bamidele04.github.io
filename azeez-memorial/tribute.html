@@ -1,4 +1,14 @@
 <!DOCTYPE html>
+<!--
+  ==========================================================================
+  tribute.html — TRIBUTES FOR MAMA'S E-LEAFLET
+  Flow: guest writes a tribute + picks a photo -> photo is shrunk in the
+  browser (max 1200px JPEG) -> sent to Google Apps Script (SCRIPT_URL) ->
+  saved as a row in the "Mama Tributes" Google Sheet, photo saved in the
+  "Mama Tribute Photos" Drive folder.
+  To close tributes: set TRIBUTES_OPEN = false in the Apps Script and redeploy.
+  ==========================================================================
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,6 +17,7 @@
 <meta name="claude:search" content="A memorial event page with a save-the-date, aso ebi fabric booking and an RSVP form. Guests pick fabric and quantity or confirm attendance, then send their details on WhatsApp. Deep purple and lilac design with an elegant serif name, like a printed funeral programme or aso ebi flyer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Shared design: colours, fonts, buttons (same on every page) -->
 <style>
 /* VOICE: tender, dignified, calm — a family honouring a grandmother.
    IDEA: a printed funeral programme / aso ebi flyer.
@@ -28,6 +39,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
 </head>
 <body>
 
+<!-- ============ PAGE HEADER: back link + Mama's photo + page title ============ -->
 <style>
 .mini{background:var(--deep);color:#f6eefb;padding:16px max(5vw,16px) 28px}
 .mini .back{color:var(--gold);text-decoration:none;font-weight:500;display:inline-flex;min-height:44px;align-items:center}
@@ -40,6 +52,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
   <div class="wrap" style="display:block"><a class="back" href="./">← Back to Mama's page</a></div>
   <div class="wrap"><img src="portrait.jpg" alt=""><div><h1>A tribute for Mama</h1><p>In loving memory of Monisola Abike Towobola Azeez · Friday, 29th January 2027</p></div></div>
 </header>
+<!-- Form styles: inputs, buttons, success screens -->
 <style>
 .form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);display:grid;gap:18px}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
@@ -81,6 +94,7 @@ textarea{min-height:110px;resize:vertical}
 .err{color:#c2335a;font-size:14px;margin:0;min-height:1em}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 </style>
+<!-- Tribute form styles: photo picker, word count, progress bar -->
 <style>
 .pick{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
 .pv{width:96px;height:96px;border-radius:50%;background:var(--pale);border:2px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--soft);font-size:13px;text-align:center}
@@ -94,6 +108,7 @@ textarea{min-height:110px;resize:vertical}
 .bar{height:6px;border-radius:9px;background:var(--pale);overflow:hidden;display:none}.bar i{display:block;height:100%;width:0;background:var(--lilac);transition:width .4s}
 .notice{background:var(--pale);border-radius:14px;padding:14px 16px;color:var(--soft);display:none}
 </style>
+<!-- ============ TRIBUTE FORM + THANK-YOU SCREEN ============ -->
 <section class="band" id="tribute">
   <div class="wrap">
     <p class="lead">Share a memory of Mama: how she was to you, the funny moments, the things she always said. Your words and photo will go into her e-leaflet.</p>
@@ -134,6 +149,7 @@ textarea{min-height:110px;resize:vertical}
       <p class="err" id="tErr"></p>
       <button class="btn b-main" type="submit" id="tBtn">Send my tribute</button>
     </form>
+    <!-- Shown after the tribute is saved -->
     <div class="form done" id="tDone" style="text-align:center">
       <img id="tDonePic" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto;display:none">
       <div class="ref">Thank you</div>
@@ -144,6 +160,7 @@ textarea{min-height:110px;resize:vertical}
   </div>
 </section>
 
+<!-- ============ FOOTER: enquiry numbers ============ -->
 <style>
 .contact{background:var(--deep);color:#f1e8f7;text-align:center}
 .nums{display:grid;gap:12px;max-width:360px;margin:20px auto 0}
@@ -162,16 +179,20 @@ textarea{min-height:110px;resize:vertical}
     <p class="foot">Sleep well, Mama. Forever in our hearts.</p>
   </div>
 </footer>
+<!-- ============ SCRIPT: all page behaviour ============ -->
 <script>
 {
-// Paste the Google Apps Script Web app URL between the quotes.
-const SCRIPT_URL = "";
+// ---- Settings ----
+// Google Apps Script Web app that saves tributes to the "Mama Tributes" sheet
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPe6FcbpMfVegFpBubtDWFPW6Hj6P85OA08f2p9PeULC6WyWFWJqOM4BHPvYP8ofcs/exec";
 const $ = id => document.getElementById(id);
 let photoB64 = "", photoURL = "";
 
+// Live word counter under the tribute box
 const words = () => $("tText").value.trim().split(/\s+/).filter(Boolean).length;
 $("tText").addEventListener("input", () => { const n = words(); $("tCount").textContent = n + (n === 1 ? " word" : " words") + " · aim for 50–300"; });
 
+// Shrinks a photo to max 1200px JPEG so it uploads fast on mobile data
 async function shrink(file) {
   const url = URL.createObjectURL(file);
   const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
@@ -182,6 +203,7 @@ async function shrink(file) {
   URL.revokeObjectURL(url);
   return c.toDataURL("image/jpeg", 0.82);
 }
+// When a photo is chosen: shrink it and show a preview
 $("tPhoto").addEventListener("change", async () => {
   const f = $("tPhoto").files[0]; if (!f) return;
   $("tPv").textContent = "Loading…";
@@ -196,6 +218,7 @@ $("tPhoto").addEventListener("change", async () => {
   }
 });
 
+// On "Send": check the form, send everything to Google, show thank-you screen
 $("tForm").addEventListener("submit", async e => {
   e.preventDefault();
   const name = $("tName").value.trim(), text = $("tText").value.trim();
@@ -222,6 +245,7 @@ $("tForm").addEventListener("submit", async e => {
   }
 });
 
+// On load: if the family has closed tributes, hide the form
 if (SCRIPT_URL) fetch(SCRIPT_URL).then(r => r.json()).then(d => { if (d && d.open === false) { $("tForm").style.display = "none"; $("tClosed").style.display = "block"; } }).catch(() => {});
 }
 </script>
