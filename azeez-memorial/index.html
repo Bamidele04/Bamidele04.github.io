@@ -59,7 +59,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
 <!-- ============ 2. HERO: portrait, name, date, venue ============ -->
 <style>
 .hero{background:var(--deep);color:#f6eefb;text-align:center;position:relative;overflow:hidden}
-.hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,164,92,.25)}
+.hero::before,.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,164,92,.25);pointer-events:none}
 .hero::before{top:-210px;left:-160px}.hero::after{bottom:-230px;right:-170px}
 .hero .wrap{position:relative;animation:rise 1.2s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
@@ -88,11 +88,7 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
     <p class="date">Friday, 29th January 2027</p>
     <p class="event">Celebration of Life</p>
     <p class="venue">Km 40, Lagos-Ibadan Expressway, Asese Village, Ogun State<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Km+40+Lagos-Ibadan+Expressway+Asese+Ogun+State">Open in Google Maps</a></p>
-    <p class="quote">Forever in our hearts.</p>
-    <div class="cta">
-      <a class="btn b-gold" href="book.html">Book Aso Ebi</a>
-      <a class="btn b-gold" href="rsvp.html">RSVP</a>
-    </div>
+    <p class="quote" style="margin-bottom:0">Forever in our hearts.</p>
   </div>
 </header>
 <style>
