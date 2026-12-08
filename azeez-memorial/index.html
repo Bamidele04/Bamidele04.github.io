@@ -290,7 +290,7 @@ $("bookForm").addEventListener("submit", e => {
   lines.push("Paid to: OPay 8032009467 (Adebayo Azeez)", "Receipt screenshot attached");
   $("bAmt").textContent = naira(PRICE * +$("bQty").value);
   $("bRef").textContent = ref; $("bWa").href = wa(lines.join("\n"));
-  $("bookForm").style.display = "none"; $("bDone").classList.add("on"); $("bDone").scrollIntoView({behavior:"smooth",block:"start"});
+  $("bookForm").style.display = "none"; $("bDone").classList.add("on"); requestAnimationFrame(() => setTimeout(() => { const y = $("bDone").getBoundingClientRect().top + window.scrollY - 12; window.scrollTo(0, y); document.documentElement.scrollTop = y; document.body.scrollTop = y; }, 30));
 });
 document.querySelectorAll(".cp[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
   const v = btn.dataset.copy === "acc" ? "8032009467" : String(PRICE * +$("bQty").value);
