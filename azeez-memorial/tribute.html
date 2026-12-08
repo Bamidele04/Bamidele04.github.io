@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tribute for Mama · In Loving Memory</title>
+<meta name="claude:search" content="A memorial event page with a save-the-date, aso ebi fabric booking and an RSVP form. Guests pick fabric and quantity or confirm attendance, then send their details on WhatsApp. Deep purple and lilac design with an elegant serif name, like a printed funeral programme or aso ebi flyer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, dignified, calm — a family honouring a grandmother.
+   IDEA: a printed funeral programme / aso ebi flyer.
+   PICTURE: the family's own fabric photo, framed like a keepsake.
+   COLOUR+TYPE: aubergine ground, lilac support, soft gold accent; Cormorant Garamond + Jost.
+   LAYOUT: one centred column; hero, fabric, booking, RSVP, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#faf7fc,#160c20);--ink:light-dark(#22142e,#f1eaf6);--soft:light-dark(#5e4b6e,#c4b3d2);--deep:#2b1340;--lilac:#9b77c0;--pale:light-dark(#efe6f6,#24152f);--card:light-dark(#fff,#1d1128);--line:light-dark(#e0d3ea,#3a2a48);--gold:#c9a45c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.wrap{max-width:720px;margin:0 auto}
+.lead{color:var(--soft);margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mini{background:var(--deep);color:#f6eefb;padding:16px max(5vw,16px) 28px}
+.mini .back{color:var(--gold);text-decoration:none;font-weight:500;display:inline-flex;min-height:44px;align-items:center}
+.mini .wrap{display:flex;align-items:center;gap:16px}
+.mini img{width:64px;height:78px;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 10px 10px;border:2px solid var(--gold);flex:none}
+.mini h1{font:600 clamp(28px,6vw,40px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
+.mini p{margin:4px 0 0;color:#cdb8df;font-size:15px}
+</style>
+<header class="mini">
+  <div class="wrap" style="display:block"><a class="back" href="./">← Back to Mama's page</a></div>
+  <div class="wrap"><img src="portrait.jpg" alt=""><div><h1>A tribute for Mama</h1><p>In loving memory of Monisola Abike Towobola Azeez · Friday, 29th January 2027</p></div></div>
+</header>
+<style>
+.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.opt{color:var(--soft);font-weight:400}
+input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.radios{display:flex;gap:10px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;font-weight:400}
+.radios input{width:auto;min-height:0}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:14px}
+.total b{font:600 28px "Cormorant Garamond",serif;white-space:nowrap}
+.b-main{background:var(--deep);color:#fff;width:100%}
+:root[data-theme=dark] .b-main{background:var(--lilac)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b-main{background:var(--lilac)}}
+.done{display:none;text-align:center;gap:14px}
+.done.on{display:grid}
+.ref{font:600 22px "Cormorant Garamond",serif;color:var(--lilac)}
+.steps{text-align:left;margin:0;padding-left:20px;color:var(--soft)}
+.b-wa{background:#1f8f4e;color:#fff}
+.pay{display:grid;gap:2px;background:var(--pale);border-radius:14px;padding:14px 16px}
+.pay span{color:var(--soft);font-size:14px}.pay b{font:600 26px Jost,sans-serif;letter-spacing:.04em}
+.cp{justify-self:start;min-height:44px;margin-top:8px;padding:0 16px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.how{list-style:none;counter-reset:h;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.how li{counter-increment:h;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--soft)}
+.how li::before{content:counter(h);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-weight:600;margin-bottom:6px}
+.how b{color:var(--ink);display:block}
+.done{text-align:left}
+.stp{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding-top:14px;border-top:1px dashed var(--line)}
+.stp .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;font-weight:600}
+.stp>div>b{display:block;font-size:17px;margin-bottom:4px}.stp small{display:block;color:var(--soft);font-size:14px}
+.acct{display:grid;gap:8px;background:var(--pale);border-radius:14px;padding:12px 14px;margin:6px 0 8px}
+.acct div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.acct span{color:var(--soft);font-size:14px;width:120px}.acct strong{font-size:19px;letter-spacing:.02em;white-space:nowrap}
+.refrow{border-top:1px dashed var(--line);padding-top:8px}.refrow strong{color:var(--lilac)}
+.refhint{margin-top:8px;background:light-dark(#fff6e0,#2e2414);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;color:var(--ink)!important}
+.cp{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;font:500 14px Jost,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+@media(max-width:600px){.how{grid-template-columns:1fr}.how li{display:flex;gap:10px;align-items:center}.how li::before{margin:0;flex:none}.how b{display:inline}.acct span{width:100%}}
+.err{color:#c2335a;font-size:14px;margin:0;min-height:1em}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+<style>
+.pick{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.pv{width:96px;height:96px;border-radius:50%;background:var(--pale);border:2px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--soft);font-size:13px;text-align:center}
+.pv img{width:100%;height:100%;object-fit:cover}
+.file{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:500;cursor:pointer}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.prompts{margin:0;padding-left:18px;color:var(--soft);font-size:14px}
+.count{font-size:13px;color:var(--soft);text-align:right;margin-top:-10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none}
+.bar{height:6px;border-radius:9px;background:var(--pale);overflow:hidden;display:none}.bar i{display:block;height:100%;width:0;background:var(--lilac);transition:width .4s}
+.notice{background:var(--pale);border-radius:14px;padding:14px 16px;color:var(--soft);display:none}
+</style>
+<section class="band" id="tribute">
+  <div class="wrap">
+    <p class="lead">Share a memory of Mama: how she was to you, the funny moments, the things she always said. Your words and photo will go into her e-leaflet.</p>
+    <p class="notice" id="tClosed">Tributes for the e-leaflet are now closed. Thank you to everyone who wrote.</p>
+    <form class="form" id="tForm" novalidate>
+      <label>Your full name<input id="tName" autocomplete="name" required></label>
+      <div class="row">
+        <label>How did you know Mama?
+          <select id="tRel">
+            <option value="">Choose one</option>
+            <option>Child</option><option>Grandchild</option><option>Great-grandchild</option>
+            <option>In-law</option><option>Sibling</option><option>Extended family</option>
+            <option>Friend</option><option>Church / Mosque</option><option>Neighbour</option>
+            <option>Colleague</option><option>Other</option>
+          </select></label>
+        <label>Phone number <span class="opt">(optional, only for the family)</span><input id="tPhone" type="tel" autocomplete="tel"></label>
+      </div>
+      <div>
+        <p style="margin:0 0 6px;font-weight:500;font-size:15px">Your photo <span class="opt">(so we know who said what)</span></p>
+        <div class="pick">
+          <div class="pv" id="tPv">No photo</div>
+          <div style="display:grid;gap:6px">
+            <label class="file">Choose a photo<input id="tPhoto" type="file" accept="image/*"></label>
+            <span class="opt" style="font-size:13px">A clear photo of your face works best.</span>
+          </div>
+        </div>
+      </div>
+      <label>Your tribute
+        <textarea id="tText" style="min-height:220px" placeholder="Mama was…"></textarea></label>
+      <ul class="prompts">
+        <li>What was Mama like with you?</li>
+        <li>A funny or special moment you'll never forget</li>
+        <li>Something she always said or did</li>
+      </ul>
+      <p class="count" id="tCount">0 words · aim for 50–300</p>
+      <label class="chk"><input type="checkbox" id="tOk" checked> I'm happy for my tribute and photo to appear in Mama's e-leaflet.</label>
+      <div class="bar" id="tBar"><i></i></div>
+      <p class="err" id="tErr"></p>
+      <button class="btn b-main" type="submit" id="tBtn">Send my tribute</button>
+    </form>
+    <div class="form done" id="tDone" style="text-align:center">
+      <img id="tDonePic" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto;display:none">
+      <div class="ref">Thank you</div>
+      <p class="lead" style="margin:0">Your tribute for Mama has been received and will go into her e-leaflet.</p>
+      <p class="opt" id="tRef" style="margin:0"></p>
+      <a class="btn b-main" href="./">Back to Mama's page</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--deep);color:#f1e8f7;text-align:center}
+.nums{display:grid;gap:12px;max-width:360px;margin:20px auto 0}
+.nums a{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:14px;text-decoration:none;font-weight:500;white-space:nowrap}
+.nums small{display:block;color:#cbb6dd;font-weight:400}
+.foot{font:italic 500 20px "Cormorant Garamond",serif;color:var(--gold);margin:34px 0 0}
+</style>
+<footer class="band contact">
+  <div class="wrap">
+    <h2>Enquiries</h2>
+    <p style="margin:0;color:#cbb6dd">Call or WhatsApp</p>
+    <div class="nums">
+      <a href="https://wa.me/2347039701782">+234 703 970 1782<small>Tap for WhatsApp</small></a>
+      <a href="https://wa.me/2348032009467">+234 803 200 9467<small>Tap for WhatsApp</small></a>
+    </div>
+    <p class="foot">Sleep well, Mama. Forever in our hearts.</p>
+  </div>
+</footer>
+<script>
+{
+// Paste the Google Apps Script Web app URL between the quotes.
+const SCRIPT_URL = "";
+const $ = id => document.getElementById(id);
+let photoB64 = "", photoURL = "";
+
+const words = () => $("tText").value.trim().split(/\s+/).filter(Boolean).length;
+$("tText").addEventListener("input", () => { const n = words(); $("tCount").textContent = n + (n === 1 ? " word" : " words") + " · aim for 50–300"; });
+
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+  const max = 1200, r = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url);
+  return c.toDataURL("image/jpeg", 0.82);
+}
+$("tPhoto").addEventListener("change", async () => {
+  const f = $("tPhoto").files[0]; if (!f) return;
+  $("tPv").textContent = "Loading…";
+  try {
+    const data = await shrink(f);
+    photoURL = data; photoB64 = data.split(",")[1];
+    $("tPv").innerHTML = ""; const im = new Image(); im.src = data; im.alt = "Your photo"; $("tPv").appendChild(im);
+    $("tErr").textContent = "";
+  } catch {
+    photoB64 = ""; photoURL = ""; $("tPv").textContent = "No photo";
+    $("tErr").textContent = "That photo couldn't be opened. Try a different one, or take a screenshot of it and choose that.";
+  }
+});
+
+$("tForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("tName").value.trim(), text = $("tText").value.trim();
+  if (!name) { $("tErr").textContent = "Please add your name."; $("tName").focus(); return; }
+  if (!$("tRel").value) { $("tErr").textContent = "Please choose how you knew Mama."; $("tRel").focus(); return; }
+  if (words() < 5) { $("tErr").textContent = "Please write your tribute."; $("tText").focus(); return; }
+  if (!SCRIPT_URL) { $("tErr").textContent = "Tributes open very soon. Please try again later."; return; }
+  $("tErr").textContent = ""; $("tBtn").disabled = true; $("tBtn").textContent = "Sending…";
+  $("tBar").style.display = "block"; setTimeout(() => $("tBar").firstElementChild.style.width = "70%", 50);
+  try {
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({
+      name, relationship: $("tRel").value, phone: $("tPhone").value.trim(),
+      tribute: text, photo: photoB64, consent: $("tOk").checked }) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || "failed");
+    $("tBar").firstElementChild.style.width = "100%";
+    if (photoURL) { $("tDonePic").src = photoURL; $("tDonePic").style.display = "block"; }
+    $("tRef").textContent = "Reference: " + out.ref;
+    $("tForm").style.display = "none"; $("tDone").classList.add("on"); window.scrollTo(0, 0);
+  } catch (err) {
+    const closed = String(err.message) === "closed";
+    $("tErr").textContent = closed ? "Tributes are now closed. Thank you." : "It didn't send. Check your internet and try again. Your writing is still here.";
+    $("tBtn").disabled = false; $("tBtn").textContent = "Send my tribute"; $("tBar").style.display = "none";
+  }
+});
+
+if (SCRIPT_URL) fetch(SCRIPT_URL).then(r => r.json()).then(d => { if (d && d.open === false) { $("tForm").style.display = "none"; $("tClosed").style.display = "block"; } }).catch(() => {});
+}
+</script>
+</body>
+</html>
