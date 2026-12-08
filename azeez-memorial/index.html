@@ -5,8 +5,8 @@
   In loving memory of Monisola Abike Towobola Azeez · Friday 29 January 2027
   --------------------------------------------------------------------------
   Sections, top to bottom:
-    1. Top bar ........ sticky "Book Aso Ebi" + "RSVP" buttons
-    2. Hero ........... portrait, name, date, venue + map link
+    1. (no top bar)
+    2. Hero ........... portrait, name, date, venue, map link, Book Aso Ebi + RSVP buttons
     3. Gallery ........ swipeable photos + 70th birthday video
     4. Aso Ebi info ... fabric photo, colours, price, link to book.html
     5. RSVP invite .... link to rsvp.html
@@ -47,15 +47,6 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
 </head>
 <body>
 
-<!-- ============ 1. TOP BAR (sticky) ============ -->
-<style>
-.topnav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px);background:rgba(43,19,64,.94);backdrop-filter:blur(8px);color:#f6eefb}
-.topnav b{font:600 18px "Cormorant Garamond",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav div{display:flex;gap:8px;flex:none}
-.topnav .btn{min-height:40px;padding:0 16px;font-size:14px}
-@media(max-width:420px){.topnav b{display:none}.topnav div{width:100%}.topnav .btn{flex:1}}
-</style>
-<nav class="topnav"><b>Mama Azeez · 29 Jan 2027</b><div><a class="btn b-gold" href="book.html">Book Aso Ebi</a><a class="btn b-gold" href="rsvp.html">RSVP</a></div></nav>
 <!-- ============ 2. HERO: portrait, name, date, venue ============ -->
 <style>
 .hero{background:var(--deep);color:#f6eefb;text-align:center;position:relative;overflow:hidden}
@@ -88,7 +79,11 @@ h2{font:600 clamp(30px,5vw,42px)/1.08 "Cormorant Garamond",Georgia,serif;margin:
     <p class="date">Friday, 29th January 2027</p>
     <p class="event">Celebration of Life</p>
     <p class="venue">Km 40, Lagos-Ibadan Expressway, Asese Village, Ogun State<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Km+40+Lagos-Ibadan+Expressway+Asese+Ogun+State">Open in Google Maps</a></p>
-    <p class="quote" style="margin-bottom:0">Forever in our hearts.</p>
+    <p class="quote">Forever in our hearts.</p>
+    <div class="cta">
+      <a class="btn b-gold" href="book.html">Book Aso Ebi</a>
+      <a class="btn b-gold" href="rsvp.html">RSVP</a>
+    </div>
   </div>
 </header>
 <style>
